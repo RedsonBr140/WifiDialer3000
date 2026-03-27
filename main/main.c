@@ -15,9 +15,6 @@
 #define UART_PORT UART_NUM_0
 #define BUF_SIZE  8192
 
-/* ------------------------------------------------------------------ */
-/* Entry point                                                          */
-/* ------------------------------------------------------------------ */
 void app_main(void)
 {
     ESP_ERROR_CHECK(esp_netif_init());
@@ -36,7 +33,7 @@ void app_main(void)
     ESP_LOGI(TAG, "Wi-Fi IP: " IPSTR, IP2STR(&ip.ip));
     esp_netif_set_default_netif(wifi);
 
-    /* ---- UART init ---- */
+    // TODO: move this to an uart_init function
     uart_config_t uart_cfg = {
         .baud_rate  = 921600,
         .data_bits  = UART_DATA_8_BITS,
